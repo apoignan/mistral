@@ -54,6 +54,8 @@ USER 0:0
 RUN --mount=type=bind,source=deploy/docker/worker-packages,target=/tmp/worker-packages \
     --mount=type=cache,target=/var/lib/apt/lists,sharing=locked \
     sh /tmp/worker-packages/install.sh
+ENV PLAYWRIGHT_BROWSERS_PATH=/ms-playwright
+RUN playwright install --with-deps chromium && chmod -R a+rX /ms-playwright
 USER 1000:1000
 ENV HEALTH_SERVER_HOST=127.0.0.1 HEALTH_SERVER_PORT=3001
 HEALTHCHECK --interval=15s --timeout=5s --retries=5 --start-period=20s \

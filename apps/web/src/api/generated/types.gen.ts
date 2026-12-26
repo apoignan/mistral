@@ -19,6 +19,16 @@ export type DependencyStatus = {
 };
 
 /**
+ * HTTPValidationError
+ */
+export type HttpValidationError = {
+    /**
+     * Detail
+     */
+    detail?: Array<ValidationError>;
+};
+
+/**
  * HealthResponse
  */
 export type HealthResponse = {
@@ -38,6 +48,80 @@ export type HealthResponse = {
     status: 'ok' | 'degraded';
 };
 
+/**
+ * MentaalImportRequest
+ */
+export type MentaalImportRequest = {
+    /**
+     * Patient Url
+     */
+    patient_url: string;
+};
+
+/**
+ * MentaalImportStartResponse
+ */
+export type MentaalImportStartResponse = {
+    /**
+     * Execution Id
+     */
+    execution_id: string;
+};
+
+/**
+ * MentaalResultResponse
+ */
+export type MentaalResultResponse = {
+    /**
+     * Content
+     */
+    content: string;
+    /**
+     * Patient Url
+     */
+    patient_url: string;
+    /**
+     * Source Url
+     */
+    source_url: string;
+    /**
+     * Title
+     */
+    title: string;
+    /**
+     * Updated At
+     */
+    updated_at: string;
+};
+
+/**
+ * ValidationError
+ */
+export type ValidationError = {
+    /**
+     * Context
+     */
+    ctx?: {
+        [key: string]: unknown;
+    };
+    /**
+     * Input
+     */
+    input?: unknown;
+    /**
+     * Location
+     */
+    loc: Array<string | number>;
+    /**
+     * Message
+     */
+    msg: string;
+    /**
+     * Error Type
+     */
+    type: string;
+};
+
 export type HealthData = {
     body?: never;
     path?: never;
@@ -53,3 +137,46 @@ export type HealthResponses = {
 };
 
 export type HealthResponse2 = HealthResponses[keyof HealthResponses];
+
+export type MentaalImportData = {
+    body: MentaalImportRequest;
+    path?: never;
+    query?: never;
+    url: '/api/mentaal/import';
+};
+
+export type MentaalImportErrors = {
+    /**
+     * Validation Error
+     */
+    422: HttpValidationError;
+};
+
+export type MentaalImportError = MentaalImportErrors[keyof MentaalImportErrors];
+
+export type MentaalImportResponses = {
+    /**
+     * Successful Response
+     */
+    200: MentaalImportStartResponse;
+};
+
+export type MentaalImportResponse = MentaalImportResponses[keyof MentaalImportResponses];
+
+export type MentaalResultsData = {
+    body?: never;
+    path?: never;
+    query?: never;
+    url: '/api/mentaal/results';
+};
+
+export type MentaalResultsResponses = {
+    /**
+     * Response Mentaal Results
+     *
+     * Successful Response
+     */
+    200: Array<MentaalResultResponse>;
+};
+
+export type MentaalResultsResponse = MentaalResultsResponses[keyof MentaalResultsResponses];

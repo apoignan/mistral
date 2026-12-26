@@ -29,6 +29,19 @@
         "title": "DependencyStatus",
         "type": "object"
       },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "title": "Detail",
+            "type": "array"
+          }
+        },
+        "title": "HTTPValidationError",
+        "type": "object"
+      },
       "HealthResponse": {
         "properties": {
           "deployment": {
@@ -64,6 +77,107 @@
         ],
         "title": "HealthResponse",
         "type": "object"
+      },
+      "MentaalImportRequest": {
+        "properties": {
+          "patient_url": {
+            "minLength": 1,
+            "title": "Patient Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "patient_url"
+        ],
+        "title": "MentaalImportRequest",
+        "type": "object"
+      },
+      "MentaalImportStartResponse": {
+        "properties": {
+          "execution_id": {
+            "title": "Execution Id",
+            "type": "string"
+          }
+        },
+        "required": [
+          "execution_id"
+        ],
+        "title": "MentaalImportStartResponse",
+        "type": "object"
+      },
+      "MentaalResultResponse": {
+        "properties": {
+          "content": {
+            "title": "Content",
+            "type": "string"
+          },
+          "patient_url": {
+            "title": "Patient Url",
+            "type": "string"
+          },
+          "source_url": {
+            "title": "Source Url",
+            "type": "string"
+          },
+          "title": {
+            "title": "Title",
+            "type": "string"
+          },
+          "updated_at": {
+            "format": "date-time",
+            "title": "Updated At",
+            "type": "string"
+          }
+        },
+        "required": [
+          "source_url",
+          "patient_url",
+          "title",
+          "content",
+          "updated_at"
+        ],
+        "title": "MentaalResultResponse",
+        "type": "object"
+      },
+      "ValidationError": {
+        "properties": {
+          "ctx": {
+            "title": "Context",
+            "type": "object"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "title": "Location",
+            "type": "array"
+          },
+          "msg": {
+            "title": "Message",
+            "type": "string"
+          },
+          "type": {
+            "title": "Error Type",
+            "type": "string"
+          }
+        },
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError",
+        "type": "object"
       }
     }
   },
@@ -90,6 +204,72 @@
           }
         },
         "summary": "Report dependency status; always answers 200"
+      }
+    },
+    "/api/mentaal/import": {
+      "post": {
+        "operationId": "mentaal_import",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/MentaalImportRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/MentaalImportStartResponse"
+                }
+              }
+            },
+            "description": "Successful Response"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            },
+            "description": "Validation Error"
+          }
+        },
+        "summary": "Mentaal Import",
+        "tags": [
+          "mentaal"
+        ]
+      }
+    },
+    "/api/mentaal/results": {
+      "get": {
+        "operationId": "mentaal_results",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "items": {
+                    "$ref": "#/components/schemas/MentaalResultResponse"
+                  },
+                  "title": "Response Mentaal Results",
+                  "type": "array"
+                }
+              }
+            },
+            "description": "Successful Response"
+          }
+        },
+        "summary": "Mentaal Results",
+        "tags": [
+          "mentaal"
+        ]
       }
     }
   }
